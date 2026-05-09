@@ -1,0 +1,29 @@
+<%- include('header') %>
+
+<content>
+    <form action="/" method="POST">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="weather-result">
+        <% if (error) { %>
+            <div class="weather-error"><%= error %></div>
+        <% } else if (weather) { %>
+            <div class="weather-card">
+                <div class="weather-city"><%= weather.name %>, <%= weather.sys.country %></div>
+                <img
+                    class="weather-icon"
+                    src="https://openweathermap.org/img/wn/<%= weather.weather[0].icon %>@2x.png"
+                    alt="<%= weather.weather[0].description %>"
+                >
+                <div class="weather-temp"><%= Math.round(weather.main.temp) %><span> °C</span></div>
+                <div class="weather-condition"><%= weather.weather[0].description %></div>
+            </div>
+        <% } else { %>
+            <p class="weather-empty">Enter a city name to see the current weather.</p>
+        <% } %>
+    </div>
+</content>
+
+<%- include('footer') %>
